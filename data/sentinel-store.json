@@ -1,0 +1,2302 @@
+{
+  "version": 1,
+  "live": {
+    "organization": {
+      "name": "",
+      "industry": "",
+      "country": "India",
+      "dpoName": "",
+      "dpoEmail": "",
+      "scopeNotes": "",
+      "updatedAt": "2026-12-26T05:28:32.882Z"
+    },
+    "assets": [],
+    "audits": [],
+    "remediations": {},
+    "reports": []
+  },
+  "demo": {
+    "organization": {
+      "name": "Meridian FinServe Pvt. Ltd.",
+      "industry": "Digital Lending & Payments (Demonstration)",
+      "country": "India",
+      "dpoName": "Ananya Deshmukh (Sample)",
+      "dpoEmail": "privacy-demo@meridianfinserve.example",
+      "scopeNotes": "Demonstration environment containing realistic, synthetic configuration snapshots for a mid-sized fintech cloud platform. All findings below are computed live by the deterministic Sentinel AI rule engine against these sample files.",
+      "updatedAt": "2026-12-20T09:30:00.000Z"
+    },
+    "assets": [
+      {
+        "id": "demo-asset-1",
+        "name": "meridian-prod-aws",
+        "type": "Cloud Account",
+        "environment": "Production",
+        "owner": "Cloud Platform Team",
+        "sourceFile": "iam_and_auth_snapshot.json",
+        "lastAssessedAt": "2026-12-20T09:30:00.000Z",
+        "riskLevel": "Critical"
+      },
+      {
+        "id": "demo-asset-2",
+        "name": "prod-app-ap-south-1a",
+        "type": "Server / Host",
+        "environment": "Production",
+        "owner": "Infrastructure Ops",
+        "sourceFile": "infra_network_logging.txt",
+        "lastAssessedAt": "2026-12-20T09:30:00.000Z",
+        "riskLevel": "Critical"
+      },
+      {
+        "id": "demo-asset-3",
+        "name": "prod-postgres-primary",
+        "type": "Database",
+        "environment": "Production",
+        "owner": "Data Engineering",
+        "sourceFile": "infra_network_logging.txt",
+        "lastAssessedAt": "2026-12-20T09:30:00.000Z",
+        "riskLevel": "Critical"
+      },
+      {
+        "id": "demo-asset-4",
+        "name": "MailPulse Global",
+        "type": "Third-Party Processor",
+        "environment": "Production",
+        "owner": "Procurement & Legal",
+        "sourceFile": "third_party_processors.csv",
+        "lastAssessedAt": "2026-12-20T09:30:00.000Z",
+        "riskLevel": "High"
+      },
+      {
+        "id": "demo-asset-5",
+        "name": "InsightBI Analytics",
+        "type": "Third-Party Processor",
+        "environment": "Production",
+        "owner": "Data Governance",
+        "sourceFile": "third_party_processors.csv",
+        "lastAssessedAt": "2026-12-20T09:30:00.000Z",
+        "riskLevel": "Medium"
+      }
+    ],
+    "audits": [
+      {
+        "id": "AUD-DEMO-2026-01",
+        "title": "Q4 2026 Production Baseline & DPDP Readiness Audit (DEMO)",
+        "createdAt": "2026-12-20T09:42:00.000Z",
+        "isDemo": true,
+        "organizationSnapshot": {
+          "name": "Meridian FinServe Pvt. Ltd.",
+          "industry": "Digital Lending & Payments (Demonstration)",
+          "country": "India",
+          "dpoName": "Ananya Deshmukh (Sample)",
+          "dpoEmail": "privacy-demo@meridianfinserve.example",
+          "scopeNotes": "Demonstration environment containing realistic, synthetic configuration snapshots for a mid-sized fintech cloud platform. All findings below are computed live by the deterministic Sentinel AI rule engine against these sample files.",
+          "updatedAt": "2026-12-20T09:30:00.000Z"
+        },
+        "scopeDescription": "Production IAM/Auth, infrastructure network, logging/NTP, and third-party data processor snapshots. Note: data retention fields (DR-001 to DR-003) and KMS rotation (DP-003) were intentionally omitted in sample exports to demonstrate Insufficient Evidence handling.",
+        "selectedCategories": [
+          "access_control",
+          "password_auth",
+          "data_protection",
+          "logging_monitoring",
+          "time_sync",
+          "data_retention",
+          "network_config",
+          "processor_inventory"
+        ],
+        "files": [
+          {
+            "id": "demo-file-1",
+            "fileName": "iam_and_auth_snapshot.json",
+            "fileType": "json",
+            "sizeBytes": 667,
+            "fieldCount": 18,
+            "untrustedInputFlags": [],
+            "parseWarnings": []
+          },
+          {
+            "id": "demo-file-2",
+            "fileName": "infra_network_logging.txt",
+            "fileType": "txt",
+            "sizeBytes": 642,
+            "fieldCount": 19,
+            "untrustedInputFlags": [],
+            "parseWarnings": []
+          },
+          {
+            "id": "demo-file-3",
+            "fileName": "third_party_processors.csv",
+            "fileType": "csv",
+            "sizeBytes": 355,
+            "fieldCount": 21,
+            "untrustedInputFlags": [],
+            "parseWarnings": []
+          }
+        ],
+        "findings": [
+          {
+            "id": "FND-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-003",
+            "title": "Wildcard IAM / Over-Broad Permission Policies",
+            "category": "access_control",
+            "description": "3 wildcard/over-privileged IAM policy statement(s) detected.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "identity.wildcard_policies",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "identity.wildcard_policy_count",
+                "value": "3",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Wildcard action or resource permissions grant unrestricted access if a single credential or role is compromised.",
+            "recommendedRemediation": "Replace wildcard (*) IAM actions and resources with explicitly scoped ARNs/resource lists aligned to service requirements.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5"
+            ],
+            "evidenceRequirement": "Boolean or count field reporting wildcard IAM policies or policy action statements.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-003",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-004",
+            "title": "Public Storage & Unauthenticated Bucket Exposure",
+            "category": "access_control",
+            "description": "1 storage bucket(s) reported with public exposure.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "storage.block_public_access",
+                "value": "false",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "storage.public_buckets_count",
+                "value": "1",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Publicly accessible storage containing personal data leads directly to mass data leakage and regulatory breach reporting obligations.",
+            "recommendedRemediation": "Enable account-level Block Public Access, disable public ACLs, and restrict storage reads via authenticated IAM policies or short-lived signed URLs.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Storage configuration indicating public access block state or public bucket count.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-013",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-002",
+            "title": "SSH / RDP Administrative Port Restriction",
+            "category": "network_config",
+            "description": "Unrestricted administrative port exposure detected: SSH open to 0.0.0.0/0.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "network.ssh_allowed_cidr",
+                "value": "0.0.0.0/0",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.rdp_allowed_cidr",
+                "value": "10.24.0.0/16",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Internet-exposed SSH or RDP interfaces are prime targets for automated brute-force, zero-day exploits, and ransomware entry.",
+            "recommendedRemediation": "Restrict SSH (22) and RDP (3389) strictly to corporate VPN/bastion CIDRs or zero-trust session managers. Never allow 0.0.0.0/0.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Allowed source CIDR blocks or public-exposure flags for SSH/RDP.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-014",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-003",
+            "title": "Database & Management Port Isolation",
+            "category": "network_config",
+            "description": "Database instance is marked publicly accessible.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "network.db_publicly_accessible",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.exposed_ports",
+                "value": "443, 5432, 22",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Exposing database engines directly to the internet drastically elevates the risk of credential abuse and bulk personal data exfiltration.",
+            "recommendedRemediation": "Place all databases inside private VPC subnets with no public IP assignment; allow access solely from internal application tiers.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Database public accessibility flag or list of exposed public ports.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-001",
+            "title": "Multi-Factor Authentication (MFA) Enforcement",
+            "category": "access_control",
+            "description": "MFA is only partially enforced (admin_only). Non-privileged accounts remain exposed to single-factor compromise.",
+            "outcome": "partial",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "identity.mfa_enabled",
+                "value": "admin_only",
+                "sourceFile": "iam_and_auth_snapshot.json",
+                "note": "Only partial/optional MFA coverage detected"
+              }
+            ],
+            "potentialImpact": "Single-factor authentication significantly raises the likelihood of account takeover, credential stuffing, and unauthorized personal data exposure.",
+            "recommendedRemediation": "Enforce phishing-resistant MFA (FIDO2/WebAuthn or TOTP) across all administrator, cloud IAM, VPN, and production user accounts.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Identity provider or IAM configuration field specifying MFA enforcement state.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-004",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-005",
+            "title": "Dormant Account Review & Deprovisioning",
+            "category": "access_control",
+            "description": "7 dormant/inactive accounts remain active in directory inventory.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "identity.dormant_accounts_count",
+                "value": "7",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Orphaned accounts belonging to former staff or contractors bypass offboarding and expand the insider/compromise surface.",
+            "recommendedRemediation": "Disable accounts inactive for more than 45–90 days and integrate automated HR offboarding revocation.",
+            "regulatoryControls": [
+              "DPDP-RULE-6C"
+            ],
+            "evidenceRequirement": "Count of dormant accounts or access review cadence in days.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-005",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-001",
+            "title": "Minimum Password Length Baseline",
+            "category": "password_auth",
+            "description": "Minimum password length (10) is below the recommended 12-character baseline.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "authentication.password_min_length",
+                "value": "10",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Short passwords are susceptible to rapid offline brute-force and credential guessing attacks.",
+            "recommendedRemediation": "Set minimum password length to at least 12 characters for standard users and 14+ characters for privileged accounts, aligned with passphrase guidance.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Numeric minimum password length setting.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-009",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-002",
+            "title": "CERT-In Rolling 180-Day Log Retention",
+            "category": "logging_monitoring",
+            "description": "ICT log retention is 90 days; minimum 180 rolling days is required under CERT-In Directions, 2022.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "logging.log_retention_days",
+                "value": "90",
+                "sourceFile": "infra_network_logging.txt",
+                "note": "Below 180-day CERT-In mandate"
+              }
+            ],
+            "potentialImpact": "Log retention under 180 days directly conflicts with CERT-In Directions, 2022 Direction (iv) and destroys forensic evidence needed after delayed intrusion discovery.",
+            "recommendedRemediation": "Increase ICT system, firewall, VPN, and authentication log retention to at least 180 rolling days within Indian jurisdiction.",
+            "regulatoryControls": [
+              "CERTIN-DIR-IV"
+            ],
+            "evidenceRequirement": "Numeric log retention period in days.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-010",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-003",
+            "title": "Centralized Immutable Log Storage & Jurisdiction",
+            "category": "logging_monitoring",
+            "description": "Immutable/tamper-evident log storage is disabled.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "logging.centralized_logging",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "logging.immutable_logs",
+                "value": "false",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "logging.log_storage_region",
+                "value": "ap-south-1",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Local-only or mutable logs can be wiped by an attacker during compromise, impairing forensic reconstruction and CERT-In evidence production.",
+            "recommendedRemediation": "Ship logs in real time to a centralized SIEM or write-once (WORM/Object Lock) bucket hosted in an Indian region (e.g., ap-south-1 / centralindia).",
+            "regulatoryControls": [
+              "DPDP-ACT-8-6",
+              "DPDP-RULE-6C",
+              "CERTIN-DIR-IV"
+            ],
+            "evidenceRequirement": "Centralized/immutable log flags and log storage region.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-016",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-002",
+            "title": "Executed Data Processing Agreements (DPAs)",
+            "category": "processor_inventory",
+            "description": "1 of 4 processor(s) lack a verified signed DPA.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "rows[2].dpa_signed",
+                "value": "MailPulse Global: false",
+                "sourceFile": "third_party_processors.csv"
+              }
+            ],
+            "potentialImpact": "Sharing personal data with processors lacking a valid contract violates DPDP Act Section 8(2).",
+            "recommendedRemediation": "Execute signed DPAs incorporating security safeguards, breach notification timelines, and sub-processor controls before sharing personal data.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-2",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "DPA status per processor row or global DPA coverage indicator.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-006",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-003",
+            "title": "Idle Session Timeout Control",
+            "category": "password_auth",
+            "description": "Session timeout (45 min) exceeds the preferred 30-minute threshold.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "authentication.session_timeout_minutes",
+                "value": "45",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Excessively long idle sessions increase session-hijacking exposure on shared or unattended endpoints.",
+            "recommendedRemediation": "Configure interactive admin/application idle session timeout to 15–30 minutes (maximum 60 minutes for low-risk corporate portals).",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Session idle timeout value in minutes.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-007",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-004",
+            "title": "API Key & Access Token Rotation Cadence",
+            "category": "password_auth",
+            "description": "API key rotation cadence (150 days) exceeds the recommended 90-day target.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "authentication.api_key_rotation_days",
+                "value": "150",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Static, non-rotating credentials remain valid indefinitely if leaked into repositories, tickets, or logs.",
+            "recommendedRemediation": "Automate rotation of API keys and service tokens every 90 days or migrate to short-lived federated workload identities.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Token/API key rotation interval in days or automated rotation flag.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-008",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DP-004",
+            "title": "Encrypted Backups & Restore Verification",
+            "category": "data_protection",
+            "description": "Backups are enabled/encrypted, but restore testing has not been verified.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "storage.backup_encrypted",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "storage.backup_restore_tested",
+                "value": "false",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Missing or untested backups threaten business continuity and personal data availability following ransomware or operational loss.",
+            "recommendedRemediation": "Enable automated encrypted backups with immutable copies and document quarterly restore drills.",
+            "regulatoryControls": [
+              "DPDP-RULE-6C"
+            ],
+            "evidenceRequirement": "Backup encryption status and restore-test verification indicator.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-011",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "TS-002",
+            "title": "Authoritative NPL / NIC NTP Time Source",
+            "category": "time_sync",
+            "description": "NTP is configured (pool.ntp.org), but does not reference NPL or NIC servers directly. Verify documented accuracy alignment under CERT-In Direction (i).",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "time_sync.ntp_server",
+                "value": "pool.ntp.org",
+                "sourceFile": "infra_network_logging.txt",
+                "note": "Non-NPL/NIC public or cloud NTP source"
+              }
+            ],
+            "potentialImpact": "Using untrusted or public generic NTP pools may introduce drift or divergence from NPL/NIC legal Indian Standard Time.",
+            "recommendedRemediation": "Configure redundant authoritative NTP endpoints such as time.nplindia.in, samay1.nic.in, and samay2.nic.in (or documented synchronized stratum-1/2 equivalents).",
+            "regulatoryControls": [
+              "CERTIN-DIR-I"
+            ],
+            "evidenceRequirement": "Configured NTP server hostname(s) or pool address.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-012",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "TS-003",
+            "title": "System Clock Drift Threshold",
+            "category": "time_sync",
+            "description": "System clock drift (680 ms) exceeds the 500 ms target tolerance.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "time_sync.max_clock_drift_ms",
+                "value": "680",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Significant clock skew invalidates Kerberos/JWT authentication and breaks forensic event ordering across systems.",
+            "recommendedRemediation": "Investigate NTP reachability and firewall UDP/123 rules to keep system clock drift well below 500 milliseconds.",
+            "regulatoryControls": [
+              "CERTIN-DIR-I"
+            ],
+            "evidenceRequirement": "Numeric clock drift measurement in milliseconds.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-015",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-004",
+            "title": "VPC Segmentation & Web Application Firewall (WAF)",
+            "category": "network_config",
+            "description": "One perimeter defense control is disabled (either WAF or network segmentation).",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "network.waf_enabled",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.vpc_segmentation",
+                "value": "false",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Flat networks allow single-host compromises to pivot quickly, while unguarded web endpoints remain exposed to automated exploits.",
+            "recommendedRemediation": "Deploy managed WAF rules in front of public APIs/web apps and separate DMZ, application, and data subnets.",
+            "regulatoryControls": [
+              "CERTIN-DIR-II",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Boolean indicators for WAF activation and network segmentation.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-017",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-003",
+            "title": "Cross-Border Processing & Hosting Region Disclosure",
+            "category": "processor_inventory",
+            "description": "2 processor(s) process/host data outside India. Review DPDP Section 16 transfer compliance and sectoral rules.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "rows[2].data_region",
+                "value": "MailPulse Global: us-east-1 (USA)",
+                "sourceFile": "third_party_processors.csv",
+                "note": "Cross-border hosting region requires legal transfer review"
+              },
+              {
+                "field": "rows[3].data_region",
+                "value": "InsightBI Analytics: eu-west-1 (Ireland)",
+                "sourceFile": "third_party_processors.csv",
+                "note": "Cross-border hosting region requires legal transfer review"
+              }
+            ],
+            "potentialImpact": "Undocumented cross-border transfers create compliance exposure under DPDP Act Section 16 and sectoral localization directives.",
+            "recommendedRemediation": "Confirm hosting region for every processor and verify transfer legality, contractual safeguards, and Central Government restriction lists.",
+            "regulatoryControls": [
+              "DPDP-ACT-16",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "Processor hosting region fields or cross-border approval flag.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-018",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-004",
+            "title": "Annual Third-Party Security Review Cadence",
+            "category": "processor_inventory",
+            "description": "2 of 4 processor(s) have pending, overdue, or missing security reviews.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "rows[2].security_review_status",
+                "value": "MailPulse Global: pending",
+                "sourceFile": "third_party_processors.csv"
+              },
+              {
+                "field": "rows[3].security_review_status",
+                "value": "InsightBI Analytics: overdue",
+                "sourceFile": "third_party_processors.csv"
+              }
+            ],
+            "potentialImpact": "Without periodic vendor audits, safeguard drift at third-party processors goes undetected until an incident occurs.",
+            "recommendedRemediation": "Complete annual SOC 2 / ISO 27001 or questionnaire-based security reviews for all critical and high-risk processors.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-2",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "Vendor security review status column or attestation date.",
+            "isDemo": true
+          }
+        ],
+        "ruleResults": [
+          {
+            "id": "FND-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-001",
+            "title": "Multi-Factor Authentication (MFA) Enforcement",
+            "category": "access_control",
+            "description": "MFA is only partially enforced (admin_only). Non-privileged accounts remain exposed to single-factor compromise.",
+            "outcome": "partial",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "identity.mfa_enabled",
+                "value": "admin_only",
+                "sourceFile": "iam_and_auth_snapshot.json",
+                "note": "Only partial/optional MFA coverage detected"
+              }
+            ],
+            "potentialImpact": "Single-factor authentication significantly raises the likelihood of account takeover, credential stuffing, and unauthorized personal data exposure.",
+            "recommendedRemediation": "Enforce phishing-resistant MFA (FIDO2/WebAuthn or TOTP) across all administrator, cloud IAM, VPN, and production user accounts.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Identity provider or IAM configuration field specifying MFA enforcement state.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-AC-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-002",
+            "title": "Least-Privilege Role-Based Access Control (RBAC)",
+            "category": "access_control",
+            "description": "RBAC / least-privilege access control is enabled.",
+            "outcome": "pass",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "identity.rbac_enabled",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "identity.default_user_role",
+                "value": "standard_analyst",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Over-permissive default roles enable lateral movement and excessive personal data access by unauthorized personnel.",
+            "recommendedRemediation": "Implement strict RBAC with least-privilege scoping and quarterly access recertification reviews.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5"
+            ],
+            "evidenceRequirement": "IAM or application configuration specifying RBAC enforcement or default role assignment.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-003",
+            "title": "Wildcard IAM / Over-Broad Permission Policies",
+            "category": "access_control",
+            "description": "3 wildcard/over-privileged IAM policy statement(s) detected.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "identity.wildcard_policies",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "identity.wildcard_policy_count",
+                "value": "3",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Wildcard action or resource permissions grant unrestricted access if a single credential or role is compromised.",
+            "recommendedRemediation": "Replace wildcard (*) IAM actions and resources with explicitly scoped ARNs/resource lists aligned to service requirements.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5"
+            ],
+            "evidenceRequirement": "Boolean or count field reporting wildcard IAM policies or policy action statements.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-003",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-004",
+            "title": "Public Storage & Unauthenticated Bucket Exposure",
+            "category": "access_control",
+            "description": "1 storage bucket(s) reported with public exposure.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "storage.block_public_access",
+                "value": "false",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "storage.public_buckets_count",
+                "value": "1",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Publicly accessible storage containing personal data leads directly to mass data leakage and regulatory breach reporting obligations.",
+            "recommendedRemediation": "Enable account-level Block Public Access, disable public ACLs, and restrict storage reads via authenticated IAM policies or short-lived signed URLs.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Storage configuration indicating public access block state or public bucket count.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-004",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "AC-005",
+            "title": "Dormant Account Review & Deprovisioning",
+            "category": "access_control",
+            "description": "7 dormant/inactive accounts remain active in directory inventory.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "identity.dormant_accounts_count",
+                "value": "7",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Orphaned accounts belonging to former staff or contractors bypass offboarding and expand the insider/compromise surface.",
+            "recommendedRemediation": "Disable accounts inactive for more than 45–90 days and integrate automated HR offboarding revocation.",
+            "regulatoryControls": [
+              "DPDP-RULE-6C"
+            ],
+            "evidenceRequirement": "Count of dormant accounts or access review cadence in days.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-005",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-001",
+            "title": "Minimum Password Length Baseline",
+            "category": "password_auth",
+            "description": "Minimum password length (10) is below the recommended 12-character baseline.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "authentication.password_min_length",
+                "value": "10",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Short passwords are susceptible to rapid offline brute-force and credential guessing attacks.",
+            "recommendedRemediation": "Set minimum password length to at least 12 characters for standard users and 14+ characters for privileged accounts, aligned with passphrase guidance.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Numeric minimum password length setting.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-PA-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-002",
+            "title": "Account Lockout & Brute-Force Protection",
+            "category": "password_auth",
+            "description": "Account lockout protection is configured within recommended bounds.",
+            "outcome": "pass",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "authentication.account_lockout_enabled",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "authentication.lockout_threshold",
+                "value": "8",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Absence of lockout or rate limiting allows automated password-spraying and brute-force attacks against user accounts.",
+            "recommendedRemediation": "Enable lockout or progressive throttling after 5–10 consecutive failed authentication attempts.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Lockout enabled flag or numeric failed-attempt threshold.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-006",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-003",
+            "title": "Idle Session Timeout Control",
+            "category": "password_auth",
+            "description": "Session timeout (45 min) exceeds the preferred 30-minute threshold.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "authentication.session_timeout_minutes",
+                "value": "45",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Excessively long idle sessions increase session-hijacking exposure on shared or unattended endpoints.",
+            "recommendedRemediation": "Configure interactive admin/application idle session timeout to 15–30 minutes (maximum 60 minutes for low-risk corporate portals).",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Session idle timeout value in minutes.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-007",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PA-004",
+            "title": "API Key & Access Token Rotation Cadence",
+            "category": "password_auth",
+            "description": "API key rotation cadence (150 days) exceeds the recommended 90-day target.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "authentication.api_key_rotation_days",
+                "value": "150",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Static, non-rotating credentials remain valid indefinitely if leaked into repositories, tickets, or logs.",
+            "recommendedRemediation": "Automate rotation of API keys and service tokens every 90 days or migrate to short-lived federated workload identities.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Token/API key rotation interval in days or automated rotation flag.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DP-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DP-001",
+            "title": "Encryption at Rest for Databases & Storage",
+            "category": "data_protection",
+            "description": "Strong encryption at rest is configured.",
+            "outcome": "pass",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "storage.encryption_at_rest",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "storage.at_rest_cipher",
+                "value": "AES-256",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Unencrypted databases or storage volumes expose personal data directly if snapshots, backups, or physical media are accessed.",
+            "recommendedRemediation": "Enable AES-256 encryption at rest across all databases, object stores, block volumes, and snapshot exports using managed KMS keys.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Storage/database encryption status or cipher specification.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DP-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DP-002",
+            "title": "Encryption in Transit (TLS 1.2 / 1.3)",
+            "category": "data_protection",
+            "description": "Transport layer enforces modern TLS (TLS 1.2).",
+            "outcome": "pass",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "transport.min_tls_version",
+                "value": "TLS 1.2",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "transport.encryption_in_transit",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Legacy TLS versions or plaintext HTTP expose personal data and session tokens to interception and downgrade attacks.",
+            "recommendedRemediation": "Configure load balancers, APIs, and database connections to enforce TLS 1.2 minimum (preferring TLS 1.3) and disable SSLv3, TLS 1.0, and TLS 1.1.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "Minimum TLS version or HTTPS enforcement setting.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DP-003",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DP-003",
+            "title": "KMS Cryptographic Key Rotation",
+            "category": "data_protection",
+            "description": "Insufficient evidence: none of the supported configuration fields (kms_key_rotation, kms_rotation_days) were present in the uploaded snapshots for KMS key rotation. Sentinel AI does not assume compliance or failure without evidence.",
+            "outcome": "insufficient_evidence",
+            "severity": "Medium",
+            "confidence": "Low",
+            "evidence": [],
+            "potentialImpact": "Unrotated master encryption keys increase the blast radius of any historical key compromise.",
+            "recommendedRemediation": "Enable automated 365-day (or shorter) rotation on all KMS customer-managed keys protecting personal data stores.",
+            "regulatoryControls": [
+              "DPDP-RULE-6A"
+            ],
+            "evidenceRequirement": "KMS rotation enabled flag or rotation period in days.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-008",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DP-004",
+            "title": "Encrypted Backups & Restore Verification",
+            "category": "data_protection",
+            "description": "Backups are enabled/encrypted, but restore testing has not been verified.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "storage.backup_encrypted",
+                "value": "true",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              },
+              {
+                "field": "storage.backup_restore_tested",
+                "value": "false",
+                "sourceFile": "iam_and_auth_snapshot.json"
+              }
+            ],
+            "potentialImpact": "Missing or untested backups threaten business continuity and personal data availability following ransomware or operational loss.",
+            "recommendedRemediation": "Enable automated encrypted backups with immutable copies and document quarterly restore drills.",
+            "regulatoryControls": [
+              "DPDP-RULE-6C"
+            ],
+            "evidenceRequirement": "Backup encryption status and restore-test verification indicator.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-LM-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-001",
+            "title": "Security & Audit Logging Activation",
+            "category": "logging_monitoring",
+            "description": "Security audit logging is enabled.",
+            "outcome": "pass",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "logging.audit_logging_enabled",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Without active audit logs, organizations cannot detect breaches, investigate unauthorized access, or satisfy CERT-In / DPDP reporting mandates.",
+            "recommendedRemediation": "Enable comprehensive audit logging across identity providers, cloud control planes, databases, and application APIs.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-6",
+              "DPDP-RULE-6C",
+              "CERTIN-DIR-IV"
+            ],
+            "evidenceRequirement": "Boolean configuration flag verifying audit logging activation.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-009",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-002",
+            "title": "CERT-In Rolling 180-Day Log Retention",
+            "category": "logging_monitoring",
+            "description": "ICT log retention is 90 days; minimum 180 rolling days is required under CERT-In Directions, 2022.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "logging.log_retention_days",
+                "value": "90",
+                "sourceFile": "infra_network_logging.txt",
+                "note": "Below 180-day CERT-In mandate"
+              }
+            ],
+            "potentialImpact": "Log retention under 180 days directly conflicts with CERT-In Directions, 2022 Direction (iv) and destroys forensic evidence needed after delayed intrusion discovery.",
+            "recommendedRemediation": "Increase ICT system, firewall, VPN, and authentication log retention to at least 180 rolling days within Indian jurisdiction.",
+            "regulatoryControls": [
+              "CERTIN-DIR-IV"
+            ],
+            "evidenceRequirement": "Numeric log retention period in days.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-010",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-003",
+            "title": "Centralized Immutable Log Storage & Jurisdiction",
+            "category": "logging_monitoring",
+            "description": "Immutable/tamper-evident log storage is disabled.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "logging.centralized_logging",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "logging.immutable_logs",
+                "value": "false",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "logging.log_storage_region",
+                "value": "ap-south-1",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Local-only or mutable logs can be wiped by an attacker during compromise, impairing forensic reconstruction and CERT-In evidence production.",
+            "recommendedRemediation": "Ship logs in real time to a centralized SIEM or write-once (WORM/Object Lock) bucket hosted in an Indian region (e.g., ap-south-1 / centralindia).",
+            "regulatoryControls": [
+              "DPDP-ACT-8-6",
+              "DPDP-RULE-6C",
+              "CERTIN-DIR-IV"
+            ],
+            "evidenceRequirement": "Centralized/immutable log flags and log storage region.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-LM-004",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "LM-004",
+            "title": "Real-Time Failed-Login & Anomaly Alerting",
+            "category": "logging_monitoring",
+            "description": "Automated failed-login/security alerting is active.",
+            "outcome": "pass",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "logging.failed_login_alerts",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Passive logging without active alerting delays breach detection and jeopardizes the 6-hour CERT-In reporting window.",
+            "recommendedRemediation": "Configure real-time alerts for repeated authentication failures, root/admin actions, firewall changes, and bulk data exports.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-6",
+              "CERTIN-DIR-II"
+            ],
+            "evidenceRequirement": "Boolean indicator for automated failed-login or security event alerting.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-TS-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "TS-001",
+            "title": "NTP Clock Synchronization Enabled",
+            "category": "time_sync",
+            "description": "NTP synchronization is enabled.",
+            "outcome": "pass",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "time_sync.ntp_enabled",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Unsynchronized system clocks break incident timeline correlation and fail CERT-In Directions, 2022 Direction (i).",
+            "recommendedRemediation": "Enable NTP (chrony or systemd-timesyncd) across all servers, network gear, containers, and authentication appliances.",
+            "regulatoryControls": [
+              "CERTIN-DIR-I",
+              "CERTIN-DIR-II"
+            ],
+            "evidenceRequirement": "Boolean flag indicating NTP service activation.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-011",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "TS-002",
+            "title": "Authoritative NPL / NIC NTP Time Source",
+            "category": "time_sync",
+            "description": "NTP is configured (pool.ntp.org), but does not reference NPL or NIC servers directly. Verify documented accuracy alignment under CERT-In Direction (i).",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "time_sync.ntp_server",
+                "value": "pool.ntp.org",
+                "sourceFile": "infra_network_logging.txt",
+                "note": "Non-NPL/NIC public or cloud NTP source"
+              }
+            ],
+            "potentialImpact": "Using untrusted or public generic NTP pools may introduce drift or divergence from NPL/NIC legal Indian Standard Time.",
+            "recommendedRemediation": "Configure redundant authoritative NTP endpoints such as time.nplindia.in, samay1.nic.in, and samay2.nic.in (or documented synchronized stratum-1/2 equivalents).",
+            "regulatoryControls": [
+              "CERTIN-DIR-I"
+            ],
+            "evidenceRequirement": "Configured NTP server hostname(s) or pool address.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-012",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "TS-003",
+            "title": "System Clock Drift Threshold",
+            "category": "time_sync",
+            "description": "System clock drift (680 ms) exceeds the 500 ms target tolerance.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "time_sync.max_clock_drift_ms",
+                "value": "680",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Significant clock skew invalidates Kerberos/JWT authentication and breaks forensic event ordering across systems.",
+            "recommendedRemediation": "Investigate NTP reachability and firewall UDP/123 rules to keep system clock drift well below 500 milliseconds.",
+            "regulatoryControls": [
+              "CERTIN-DIR-I"
+            ],
+            "evidenceRequirement": "Numeric clock drift measurement in milliseconds.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DR-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DR-001",
+            "title": "Documented Personal Data Retention Period",
+            "category": "data_retention",
+            "description": "Insufficient evidence: none of the supported configuration fields (data_retention_days, pii_retention_days, retention_policy_defined) were present in the uploaded snapshots for personal data retention schedule. Sentinel AI does not assume compliance or failure without evidence.",
+            "outcome": "insufficient_evidence",
+            "severity": "Medium",
+            "confidence": "Low",
+            "evidence": [],
+            "potentialImpact": "Indefinite retention of personal data expands breach liability and contravenes purpose-limitation duties under DPDP Act Section 8(7).",
+            "recommendedRemediation": "Define and enforce explicit retention schedules mapped to lawful business purpose for each personal data repository.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-7",
+              "DPDP-RULE-8"
+            ],
+            "evidenceRequirement": "Explicit retention window in days or policy-defined flag.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DR-002",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DR-002",
+            "title": "Automated Erasure & Deletion Workflow",
+            "category": "data_retention",
+            "description": "Insufficient evidence: none of the supported configuration fields (auto_erasure_enabled, automated_deletion) were present in the uploaded snapshots for automated data erasure. Sentinel AI does not assume compliance or failure without evidence.",
+            "outcome": "insufficient_evidence",
+            "severity": "Medium",
+            "confidence": "Low",
+            "evidence": [],
+            "potentialImpact": "Manual-only erasure frequently leaves orphaned personal data in production tables, caches, and backups after consent withdrawal.",
+            "recommendedRemediation": "Implement automated TTL/erasure pipelines triggered by retention expiry and Data Principal erasure requests.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-7",
+              "DPDP-RULE-8"
+            ],
+            "evidenceRequirement": "Boolean indicator verifying automated erasure workflow.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-DR-003",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "DR-003",
+            "title": "PII Anonymization & Minimization Controls",
+            "category": "data_retention",
+            "description": "Insufficient evidence: none of the supported configuration fields (pii_anonymization, data_masking_enabled) were present in the uploaded snapshots for PII anonymization/masking. Sentinel AI does not assume compliance or failure without evidence.",
+            "outcome": "insufficient_evidence",
+            "severity": "Medium",
+            "confidence": "Low",
+            "evidence": [],
+            "potentialImpact": "Raw personal data copied into analytics or staging environments multiplies exposure risk across less-hardened systems.",
+            "recommendedRemediation": "Apply deterministic tokenization, masking, or anonymization before replicating datasets into staging, testing, or analytics platforms.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-7",
+              "DPDP-RULE-8"
+            ],
+            "evidenceRequirement": "Boolean configuration for PII masking or anonymization.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-NW-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-001",
+            "title": "Firewall Default-Deny Inbound Policy",
+            "category": "network_config",
+            "description": "Firewall enforces default-deny inbound posture (true).",
+            "outcome": "pass",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "network.firewall_default_deny",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Default-allow inbound policies expose newly deployed services directly to the public internet.",
+            "recommendedRemediation": "Switch firewall and security group baselines to default-deny inbound, permitting only explicitly documented service ports.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Inbound firewall default action/policy setting.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-013",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-002",
+            "title": "SSH / RDP Administrative Port Restriction",
+            "category": "network_config",
+            "description": "Unrestricted administrative port exposure detected: SSH open to 0.0.0.0/0.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "network.ssh_allowed_cidr",
+                "value": "0.0.0.0/0",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.rdp_allowed_cidr",
+                "value": "10.24.0.0/16",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Internet-exposed SSH or RDP interfaces are prime targets for automated brute-force, zero-day exploits, and ransomware entry.",
+            "recommendedRemediation": "Restrict SSH (22) and RDP (3389) strictly to corporate VPN/bastion CIDRs or zero-trust session managers. Never allow 0.0.0.0/0.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Allowed source CIDR blocks or public-exposure flags for SSH/RDP.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-014",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-003",
+            "title": "Database & Management Port Isolation",
+            "category": "network_config",
+            "description": "Database instance is marked publicly accessible.",
+            "outcome": "fail",
+            "severity": "Critical",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "network.db_publicly_accessible",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.exposed_ports",
+                "value": "443, 5432, 22",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Exposing database engines directly to the internet drastically elevates the risk of credential abuse and bulk personal data exfiltration.",
+            "recommendedRemediation": "Place all databases inside private VPC subnets with no public IP assignment; allow access solely from internal application tiers.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-5",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Database public accessibility flag or list of exposed public ports.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-015",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "NW-004",
+            "title": "VPC Segmentation & Web Application Firewall (WAF)",
+            "category": "network_config",
+            "description": "One perimeter defense control is disabled (either WAF or network segmentation).",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "network.waf_enabled",
+                "value": "true",
+                "sourceFile": "infra_network_logging.txt"
+              },
+              {
+                "field": "network.vpc_segmentation",
+                "value": "false",
+                "sourceFile": "infra_network_logging.txt"
+              }
+            ],
+            "potentialImpact": "Flat networks allow single-host compromises to pivot quickly, while unguarded web endpoints remain exposed to automated exploits.",
+            "recommendedRemediation": "Deploy managed WAF rules in front of public APIs/web apps and separate DMZ, application, and data subnets.",
+            "regulatoryControls": [
+              "CERTIN-DIR-II",
+              "CERTIN-DIR-V"
+            ],
+            "evidenceRequirement": "Boolean indicators for WAF activation and network segmentation.",
+            "isDemo": true
+          },
+          {
+            "id": "CHK-PR-001",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-001",
+            "title": "Data Processor Registry Completeness",
+            "category": "processor_inventory",
+            "description": "4 third-party processor entry/entries documented in inventory.",
+            "outcome": "pass",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "processor_rows",
+                "value": "4 documented processor record(s)",
+                "sourceFile": "third_party_processors.csv"
+              }
+            ],
+            "potentialImpact": "Shadow or undocumented processors prevent Data Fiduciaries from exercising oversight under DPDP Act Section 8(2).",
+            "recommendedRemediation": "Maintain a centralized registry listing every vendor/processor, data categories shared, purpose, region, and internal owner.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-2",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "Processor table/inventory file or completeness confirmation flag.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-016",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-002",
+            "title": "Executed Data Processing Agreements (DPAs)",
+            "category": "processor_inventory",
+            "description": "1 of 4 processor(s) lack a verified signed DPA.",
+            "outcome": "fail",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": [
+              {
+                "field": "rows[2].dpa_signed",
+                "value": "MailPulse Global: false",
+                "sourceFile": "third_party_processors.csv"
+              }
+            ],
+            "potentialImpact": "Sharing personal data with processors lacking a valid contract violates DPDP Act Section 8(2).",
+            "recommendedRemediation": "Execute signed DPAs incorporating security safeguards, breach notification timelines, and sub-processor controls before sharing personal data.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-2",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "DPA status per processor row or global DPA coverage indicator.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-017",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-003",
+            "title": "Cross-Border Processing & Hosting Region Disclosure",
+            "category": "processor_inventory",
+            "description": "2 processor(s) process/host data outside India. Review DPDP Section 16 transfer compliance and sectoral rules.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "rows[2].data_region",
+                "value": "MailPulse Global: us-east-1 (USA)",
+                "sourceFile": "third_party_processors.csv",
+                "note": "Cross-border hosting region requires legal transfer review"
+              },
+              {
+                "field": "rows[3].data_region",
+                "value": "InsightBI Analytics: eu-west-1 (Ireland)",
+                "sourceFile": "third_party_processors.csv",
+                "note": "Cross-border hosting region requires legal transfer review"
+              }
+            ],
+            "potentialImpact": "Undocumented cross-border transfers create compliance exposure under DPDP Act Section 16 and sectoral localization directives.",
+            "recommendedRemediation": "Confirm hosting region for every processor and verify transfer legality, contractual safeguards, and Central Government restriction lists.",
+            "regulatoryControls": [
+              "DPDP-ACT-16",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "Processor hosting region fields or cross-border approval flag.",
+            "isDemo": true
+          },
+          {
+            "id": "FND-018",
+            "auditId": "AUD-DEMO-2026-01",
+            "ruleId": "PR-004",
+            "title": "Annual Third-Party Security Review Cadence",
+            "category": "processor_inventory",
+            "description": "2 of 4 processor(s) have pending, overdue, or missing security reviews.",
+            "outcome": "partial",
+            "severity": "Medium",
+            "confidence": "Medium",
+            "evidence": [
+              {
+                "field": "rows[2].security_review_status",
+                "value": "MailPulse Global: pending",
+                "sourceFile": "third_party_processors.csv"
+              },
+              {
+                "field": "rows[3].security_review_status",
+                "value": "InsightBI Analytics: overdue",
+                "sourceFile": "third_party_processors.csv"
+              }
+            ],
+            "potentialImpact": "Without periodic vendor audits, safeguard drift at third-party processors goes undetected until an incident occurs.",
+            "recommendedRemediation": "Complete annual SOC 2 / ISO 27001 or questionnaire-based security reviews for all critical and high-risk processors.",
+            "regulatoryControls": [
+              "DPDP-ACT-8-2",
+              "DPDP-RULE-10"
+            ],
+            "evidenceRequirement": "Vendor security review status column or attestation date.",
+            "isDemo": true
+          }
+        ],
+        "complianceEvaluations": [
+          {
+            "controlId": "DPDP-ACT-8-5",
+            "framework": "DPDP_ACT_2023",
+            "frameworkLabel": "DPDP Act, 2023",
+            "reference": "Section 8(5)",
+            "name": "Reasonable Security Safeguards",
+            "requirementSummary": "A Data Fiduciary must protect personal data in its possession or control, including processing performed by a Data Processor, by implementing reasonable security safeguards to prevent personal data breaches.",
+            "evidenceRequired": "Evidence of access controls (MFA, least privilege), encryption at rest and in transit, network isolation, and authentication hardening.",
+            "status": "Non-compliant",
+            "identifiedGap": "4 failed rule(s) detected and 1 partially compliant.",
+            "recommendedAction": "Remediate all critical access, encryption, and exposed network configurations; establish periodic safeguard reviews covering both primary systems and processors.",
+            "linkedFindingIds": [
+              "FND-002",
+              "FND-003",
+              "FND-013",
+              "FND-014",
+              "FND-001"
+            ],
+            "assessedRulesCount": 9,
+            "passedRulesCount": 4,
+            "failedRulesCount": 5,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "DPDP-ACT-8-2",
+            "framework": "DPDP_ACT_2023",
+            "frameworkLabel": "DPDP Act, 2023",
+            "reference": "Section 8(2)",
+            "name": "Valid Contract with Data Processors",
+            "requirementSummary": "A Data Fiduciary may engage, appoint, or involve a Data Processor to process personal data only under a valid contract establishing technical and privacy obligations.",
+            "evidenceRequired": "Up-to-date processor inventory detailing vendor names, processing purpose, executed Data Processing Agreements (DPAs), and security review dates.",
+            "status": "Non-compliant",
+            "identifiedGap": "1 failed rule(s) detected and 1 partially compliant.",
+            "recommendedAction": "Maintain a complete registry of all third-party processors and verify executed DPAs specifying breach intimation and safeguard duties.",
+            "linkedFindingIds": [
+              "FND-016",
+              "FND-018"
+            ],
+            "assessedRulesCount": 3,
+            "passedRulesCount": 1,
+            "failedRulesCount": 2,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "DPDP-ACT-8-6",
+            "framework": "DPDP_ACT_2023",
+            "frameworkLabel": "DPDP Act, 2023",
+            "reference": "Section 8(6)",
+            "name": "Personal Data Breach Detection & Readiness",
+            "requirementSummary": "In the event of a personal data breach, the Data Fiduciary must notify the Data Protection Board of India and each affected Data Principal in the prescribed form and manner.",
+            "evidenceRequired": "Centralized security audit logging, tamper-evident log retention, and active alerting for anomalous authentication or unauthorized access events.",
+            "status": "Non-compliant",
+            "identifiedGap": "1 failed rule(s) detected.",
+            "recommendedAction": "Enable automated breach-detection alerting, centralized immutable logging, and documented escalation runbooks for rapid intimation.",
+            "linkedFindingIds": [
+              "FND-010"
+            ],
+            "assessedRulesCount": 3,
+            "passedRulesCount": 2,
+            "failedRulesCount": 1,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "DPDP-ACT-8-7",
+            "framework": "DPDP_ACT_2023",
+            "frameworkLabel": "DPDP Act, 2023",
+            "reference": "Section 8(7)",
+            "name": "Purpose-Bound Retention & Erasure",
+            "requirementSummary": "Personal data must be erased as soon as the specified purpose is no longer being served or consent is withdrawn, unless retention is required under law.",
+            "evidenceRequired": "Configured retention windows, automated erasure/deletion workflows, and PII minimization or anonymization rules.",
+            "status": "Insufficient evidence",
+            "identifiedGap": "No supporting configuration evidence was provided for the 3 mapped control rule(s).",
+            "recommendedAction": "Enforce explicit retention periods per data category and automate scheduled erasure upon expiry or consent withdrawal.",
+            "linkedFindingIds": [],
+            "assessedRulesCount": 0,
+            "passedRulesCount": 0,
+            "failedRulesCount": 0,
+            "insufficientEvidenceCount": 3
+          },
+          {
+            "controlId": "DPDP-ACT-16",
+            "framework": "DPDP_ACT_2023",
+            "frameworkLabel": "DPDP Act, 2023",
+            "reference": "Section 16",
+            "name": "Cross-Border Personal Data Transfers",
+            "requirementSummary": "Personal data transfers outside India must comply with Central Government restrictions and applicable sectoral localization requirements.",
+            "evidenceRequired": "Processor and cloud hosting region records confirming data residency and cross-border transfer approvals.",
+            "status": "Partially compliant",
+            "identifiedGap": "1 rule(s) show partial implementation.",
+            "recommendedAction": "Document hosting regions for every processor and storage asset, flagging unapproved or undocumented cross-border processing.",
+            "linkedFindingIds": [
+              "FND-017"
+            ],
+            "assessedRulesCount": 1,
+            "passedRulesCount": 0,
+            "failedRulesCount": 1,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "DPDP-RULE-6A",
+            "framework": "DPDP_RULES",
+            "frameworkLabel": "DPDP Rules",
+            "reference": "Rule 6(1)(a)–(b)",
+            "name": "Encryption, Obfuscation & Access Control Measures",
+            "requirementSummary": "Reasonable safeguards include securing personal data through appropriate encryption, obfuscation, masking, or virtual tokens alongside strict access control to computer resources.",
+            "evidenceRequired": "Storage/database encryption status, TLS version configuration, KMS key rotation policy, MFA enforcement, and password/session controls.",
+            "status": "Non-compliant",
+            "identifiedGap": "1 failed rule(s) detected and 3 partially compliant; 1 additional rule(s) lack evidence.",
+            "recommendedAction": "Enforce AES-256 encryption at rest, TLS 1.2+ in transit, MFA for all privileged accounts, and strict credential rotation policies.",
+            "linkedFindingIds": [
+              "FND-005",
+              "FND-001",
+              "FND-006",
+              "FND-007"
+            ],
+            "assessedRulesCount": 7,
+            "passedRulesCount": 3,
+            "failedRulesCount": 4,
+            "insufficientEvidenceCount": 1
+          },
+          {
+            "controlId": "DPDP-RULE-6C",
+            "framework": "DPDP_RULES",
+            "frameworkLabel": "DPDP Rules",
+            "reference": "Rule 6(1)(c)–(e)",
+            "name": "Visibility Logs, Continuity Backups & Recovery",
+            "requirementSummary": "Organizations must maintain visibility into access to personal data through appropriate logs, monitoring, and backup continuity mechanisms to support recovery and breach investigation.",
+            "evidenceRequired": "Audit log activation, centralized log storage, encrypted backups with periodic restore testing, and dormant account reviews.",
+            "status": "Non-compliant",
+            "identifiedGap": "2 failed rule(s) detected and 1 partially compliant.",
+            "recommendedAction": "Verify encrypted backups with tested restoration procedures, disable stale accounts, and forward access logs to an immutable SIEM.",
+            "linkedFindingIds": [
+              "FND-004",
+              "FND-010",
+              "FND-008"
+            ],
+            "assessedRulesCount": 4,
+            "passedRulesCount": 1,
+            "failedRulesCount": 3,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "DPDP-RULE-8",
+            "framework": "DPDP_RULES",
+            "frameworkLabel": "DPDP Rules",
+            "reference": "Rule 8",
+            "name": "Data Retention Schedules & Erasure Governance",
+            "requirementSummary": "Data Fiduciaries must erase personal data once the defined inactivity or legal retention period lapses, while preserving minimal compliance logs where required by law.",
+            "evidenceRequired": "Explicit retention policy configuration, automated deletion flags, and anonymization policies for analytical datasets.",
+            "status": "Insufficient evidence",
+            "identifiedGap": "No supporting configuration evidence was provided for the 3 mapped control rule(s).",
+            "recommendedAction": "Establish automated deletion jobs aligned to purpose completion and verify backups honor statutory retention caps.",
+            "linkedFindingIds": [],
+            "assessedRulesCount": 0,
+            "passedRulesCount": 0,
+            "failedRulesCount": 0,
+            "insufficientEvidenceCount": 3
+          },
+          {
+            "controlId": "DPDP-RULE-10",
+            "framework": "DPDP_RULES",
+            "frameworkLabel": "DPDP Rules",
+            "reference": "Rule 6(1)(f) & Processor Duties",
+            "name": "Third-Party Technical Safeguard Flow-Down",
+            "requirementSummary": "Contracts with Data Processors must incorporate corresponding technical safeguards, security assessment cadence, and breach reporting obligations.",
+            "evidenceRequired": "Processor inventory records confirming DPA execution, annual security review status, and geographic hosting disclosure.",
+            "status": "Non-compliant",
+            "identifiedGap": "1 failed rule(s) detected and 2 partially compliant.",
+            "recommendedAction": "Require annual security attestations and contractual security schedules from all third-party processors handling personal data.",
+            "linkedFindingIds": [
+              "FND-016",
+              "FND-017",
+              "FND-018"
+            ],
+            "assessedRulesCount": 4,
+            "passedRulesCount": 1,
+            "failedRulesCount": 3,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "CERTIN-DIR-I",
+            "framework": "CERT_IN_2022",
+            "frameworkLabel": "CERT-In Directions, 2022",
+            "reference": "Direction (i)",
+            "name": "ICT System Clock Synchronization",
+            "requirementSummary": "All service providers, intermediaries, data centres, body corporates, and government organizations must synchronize ICT system clocks with Network Time Protocol (NTP) servers of NPL or NIC (or accurate synchronized sources).",
+            "evidenceRequired": "NTP enabled status, configured NTP server hostnames (e.g., time.nplindia.in, samay1.nic.in), and measured clock drift.",
+            "status": "Partially compliant",
+            "identifiedGap": "2 rule(s) show partial implementation.",
+            "recommendedAction": "Enable NTP across all ICT infrastructure referencing NPL/NIC authoritative time sources and alert on clock drift exceeding 500ms.",
+            "linkedFindingIds": [
+              "FND-011",
+              "FND-012"
+            ],
+            "assessedRulesCount": 3,
+            "passedRulesCount": 1,
+            "failedRulesCount": 2,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "CERTIN-DIR-IV",
+            "framework": "CERT_IN_2022",
+            "frameworkLabel": "CERT-In Directions, 2022",
+            "reference": "Direction (iv)",
+            "name": "180-Day ICT System Log Retention in India",
+            "requirementSummary": "Organizations must enable logs of all ICT systems and maintain them securely for a rolling period of 180 days within Indian jurisdiction, ready to be provided during incident response.",
+            "evidenceRequired": "Audit logging enabled flag, configured log retention days (>= 180), centralized immutable storage, and log storage region.",
+            "status": "Non-compliant",
+            "identifiedGap": "2 failed rule(s) detected.",
+            "recommendedAction": "Extend ICT and authentication log retention to at least 180 rolling days in tamper-evident storage hosted within Indian jurisdiction.",
+            "linkedFindingIds": [
+              "FND-009",
+              "FND-010"
+            ],
+            "assessedRulesCount": 3,
+            "passedRulesCount": 1,
+            "failedRulesCount": 2,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "CERTIN-DIR-II",
+            "framework": "CERT_IN_2022",
+            "frameworkLabel": "CERT-In Directions, 2022",
+            "reference": "Direction (ii)",
+            "name": "Cyber Incident Detection & 6-Hour Reporting Readiness",
+            "requirementSummary": "Specified cyber incidents must be reported to CERT-In within 6 hours of noticing or being brought to notice, requiring timely automated alerting and accurate timestamp correlation.",
+            "evidenceRequired": "Failed-login and anomaly alerting enabled, centralized log correlation, and synchronized system clocks.",
+            "status": "Partially compliant",
+            "identifiedGap": "1 rule(s) show partial implementation.",
+            "recommendedAction": "Configure real-time security alerting pipelines and network edge monitoring to support incident triage within the 6-hour statutory window.",
+            "linkedFindingIds": [
+              "FND-015"
+            ],
+            "assessedRulesCount": 3,
+            "passedRulesCount": 2,
+            "failedRulesCount": 1,
+            "insufficientEvidenceCount": 0
+          },
+          {
+            "controlId": "CERTIN-DIR-V",
+            "framework": "CERT_IN_2022",
+            "frameworkLabel": "CERT-In Directions, 2022",
+            "reference": "Direction (v)",
+            "name": "Perimeter Exposure & Service Hardening",
+            "requirementSummary": "Infrastructure facing public networks should enforce strict ingress controls to reduce exposure to targeted intrusions, credential abuse, and unauthorized scanning.",
+            "evidenceRequired": "Firewall default-deny policies, restricted SSH/RDP administration ranges, closed public database ports, and WAF/network segmentation flags.",
+            "status": "Non-compliant",
+            "identifiedGap": "3 failed rule(s) detected and 1 partially compliant.",
+            "recommendedAction": "Remove open 0.0.0.0/0 administrative and database rules, enable default-deny firewall policies, and route public services through managed WAF/VPN controls.",
+            "linkedFindingIds": [
+              "FND-003",
+              "FND-013",
+              "FND-014",
+              "FND-015"
+            ],
+            "assessedRulesCount": 5,
+            "passedRulesCount": 1,
+            "failedRulesCount": 4,
+            "insufficientEvidenceCount": 0
+          }
+        ],
+        "metrics": {
+          "totalAssetsAssessed": 5,
+          "totalRulesEvaluated": 31,
+          "rulesPassed": 9,
+          "rulesFailed": 9,
+          "rulesPartial": 9,
+          "rulesInsufficientEvidence": 4,
+          "rulesNotApplicable": 0,
+          "criticalCount": 4,
+          "highCount": 6,
+          "mediumCount": 8,
+          "lowCount": 0,
+          "technicalPostureScore": 46,
+          "evidenceCoveragePercent": 87,
+          "complianceCounts": {
+            "Compliant": 0,
+            "Non-compliant": 8,
+            "Partially compliant": 3,
+            "Insufficient evidence": 2,
+            "Not applicable": 0
+          },
+          "categoryBreakdown": [
+            {
+              "category": "access_control",
+              "label": "Access",
+              "passed": 1,
+              "failed": 3,
+              "partial": 1,
+              "insufficientEvidence": 0
+            },
+            {
+              "category": "password_auth",
+              "label": "Auth",
+              "passed": 1,
+              "failed": 1,
+              "partial": 2,
+              "insufficientEvidence": 0
+            },
+            {
+              "category": "data_protection",
+              "label": "Encryption",
+              "passed": 2,
+              "failed": 0,
+              "partial": 1,
+              "insufficientEvidence": 1
+            },
+            {
+              "category": "logging_monitoring",
+              "label": "Logging",
+              "passed": 2,
+              "failed": 2,
+              "partial": 0,
+              "insufficientEvidence": 0
+            },
+            {
+              "category": "time_sync",
+              "label": "Time Sync",
+              "passed": 1,
+              "failed": 0,
+              "partial": 2,
+              "insufficientEvidence": 0
+            },
+            {
+              "category": "data_retention",
+              "label": "Retention",
+              "passed": 0,
+              "failed": 0,
+              "partial": 0,
+              "insufficientEvidence": 3
+            },
+            {
+              "category": "network_config",
+              "label": "Network",
+              "passed": 1,
+              "failed": 2,
+              "partial": 1,
+              "insufficientEvidence": 0
+            },
+            {
+              "category": "processor_inventory",
+              "label": "Processors",
+              "passed": 1,
+              "failed": 1,
+              "partial": 2,
+              "insufficientEvidence": 0
+            }
+          ],
+          "frameworkBreakdown": [
+            {
+              "framework": "DPDP_ACT_2023",
+              "label": "DPDP Act, 2023",
+              "compliant": 0,
+              "partial": 1,
+              "nonCompliant": 3,
+              "insufficientEvidence": 1,
+              "notApplicable": 0
+            },
+            {
+              "framework": "DPDP_RULES",
+              "label": "DPDP Rules",
+              "compliant": 0,
+              "partial": 0,
+              "nonCompliant": 3,
+              "insufficientEvidence": 1,
+              "notApplicable": 0
+            },
+            {
+              "framework": "CERT_IN_2022",
+              "label": "CERT-In Directions, 2022",
+              "compliant": 0,
+              "partial": 2,
+              "nonCompliant": 2,
+              "insufficientEvidence": 0,
+              "notApplicable": 0
+            }
+          ]
+        }
+      }
+    ],
+    "remediations": {
+      "FND-002": {
+        "findingId": "FND-002",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Critical",
+        "suggestedAction": "Replace wildcard (*) IAM actions and resources with explicitly scoped ARNs/resource lists aligned to service requirements.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "In progress",
+        "dueDate": "2027-01-05",
+        "resolutionNotes": "Change ticket opened with infrastructure owner; awaiting maintenance window approval.",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-002",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          },
+          {
+            "id": "hist-upd-FND-002",
+            "timestamp": "2026-12-21T11:15:00.000Z",
+            "field": "status",
+            "previousValue": "Open",
+            "newValue": "In progress",
+            "note": "Triaged during weekly security review."
+          }
+        ]
+      },
+      "FND-003": {
+        "findingId": "FND-003",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Critical",
+        "suggestedAction": "Enable account-level Block Public Access, disable public ACLs, and restrict storage reads via authenticated IAM policies or short-lived signed URLs.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-05",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-003",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-013": {
+        "findingId": "FND-013",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Critical",
+        "suggestedAction": "Restrict SSH (22) and RDP (3389) strictly to corporate VPN/bastion CIDRs or zero-trust session managers. Never allow 0.0.0.0/0.",
+        "owner": "Rohan Kulkarni (SecOps)",
+        "status": "Open",
+        "dueDate": "2027-01-05",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-013",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-014": {
+        "findingId": "FND-014",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Critical",
+        "suggestedAction": "Place all databases inside private VPC subnets with no public IP assignment; allow access solely from internal application tiers.",
+        "owner": "Rohan Kulkarni (SecOps)",
+        "status": "In progress",
+        "dueDate": "2027-01-05",
+        "resolutionNotes": "Change ticket opened with infrastructure owner; awaiting maintenance window approval.",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-014",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          },
+          {
+            "id": "hist-upd-FND-014",
+            "timestamp": "2026-12-21T11:15:00.000Z",
+            "field": "status",
+            "previousValue": "Open",
+            "newValue": "In progress",
+            "note": "Triaged during weekly security review."
+          }
+        ]
+      },
+      "FND-001": {
+        "findingId": "FND-001",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Enforce phishing-resistant MFA (FIDO2/WebAuthn or TOTP) across all administrator, cloud IAM, VPN, and production user accounts.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-001",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-004": {
+        "findingId": "FND-004",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Disable accounts inactive for more than 45–90 days and integrate automated HR offboarding revocation.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-004",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-005": {
+        "findingId": "FND-005",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Set minimum password length to at least 12 characters for standard users and 14+ characters for privileged accounts, aligned with passphrase guidance.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-005",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-009": {
+        "findingId": "FND-009",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Increase ICT system, firewall, VPN, and authentication log retention to at least 180 rolling days within Indian jurisdiction.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-009",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-010": {
+        "findingId": "FND-010",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Ship logs in real time to a centralized SIEM or write-once (WORM/Object Lock) bucket hosted in an Indian region (e.g., ap-south-1 / centralindia).",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-010",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-016": {
+        "findingId": "FND-016",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "High",
+        "suggestedAction": "Execute signed DPAs incorporating security safeguards, breach notification timelines, and sub-processor controls before sharing personal data.",
+        "owner": "Meera Nair (Legal & Privacy)",
+        "status": "Open",
+        "dueDate": "2027-01-18",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-016",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-006": {
+        "findingId": "FND-006",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Configure interactive admin/application idle session timeout to 15–30 minutes (maximum 60 minutes for low-risk corporate portals).",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-006",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-007": {
+        "findingId": "FND-007",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Automate rotation of API keys and service tokens every 90 days or migrate to short-lived federated workload identities.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-007",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-008": {
+        "findingId": "FND-008",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Enable automated encrypted backups with immutable copies and document quarterly restore drills.",
+        "owner": "Karthik Iyer (Platform Eng)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-008",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-011": {
+        "findingId": "FND-011",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Configure redundant authoritative NTP endpoints such as time.nplindia.in, samay1.nic.in, and samay2.nic.in (or documented synchronized stratum-1/2 equivalents).",
+        "owner": "Rohan Kulkarni (SecOps)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-011",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-012": {
+        "findingId": "FND-012",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Investigate NTP reachability and firewall UDP/123 rules to keep system clock drift well below 500 milliseconds.",
+        "owner": "Rohan Kulkarni (SecOps)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-012",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-015": {
+        "findingId": "FND-015",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Deploy managed WAF rules in front of public APIs/web apps and separate DMZ, application, and data subnets.",
+        "owner": "Rohan Kulkarni (SecOps)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-015",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-017": {
+        "findingId": "FND-017",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Confirm hosting region for every processor and verify transfer legality, contractual safeguards, and Central Government restriction lists.",
+        "owner": "Meera Nair (Legal & Privacy)",
+        "status": "Open",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-017",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          }
+        ]
+      },
+      "FND-018": {
+        "findingId": "FND-018",
+        "auditId": "AUD-DEMO-2026-01",
+        "priority": "Medium",
+        "suggestedAction": "Complete annual SOC 2 / ISO 27001 or questionnaire-based security reviews for all critical and high-risk processors.",
+        "owner": "Meera Nair (Legal & Privacy)",
+        "status": "Resolved",
+        "dueDate": "2027-02-01",
+        "resolutionNotes": "Verified in staging configuration and scheduled for next production release.",
+        "updatedAt": "2026-12-21T11:15:00.000Z",
+        "history": [
+          {
+            "id": "hist-init-FND-018",
+            "timestamp": "2026-12-20T09:42:00.000Z",
+            "field": "created",
+            "previousValue": "",
+            "newValue": "Open",
+            "note": "Auto-created from audit AUD-DEMO-2026-01"
+          },
+          {
+            "id": "hist-upd-FND-018",
+            "timestamp": "2026-12-21T11:15:00.000Z",
+            "field": "status",
+            "previousValue": "Open",
+            "newValue": "Resolved",
+            "note": "Remediated and verified."
+          }
+        ]
+      }
+    },
+    "reports": [
+      {
+        "id": "RPT-DEMO-2026-01",
+        "auditId": "AUD-DEMO-2026-01",
+        "auditTitle": "Q4 2026 Production Baseline & DPDP Readiness Audit (DEMO)",
+        "organizationName": "Meridian FinServe Pvt. Ltd.",
+        "generatedAt": "2026-12-20T10:00:00.000Z",
+        "isDemo": true,
+        "formatSummary": "PDF / CSV (Sample)",
+        "criticalCount": 4,
+        "highCount": 6,
+        "technicalPostureScore": 46,
+        "evidenceCoveragePercent": 87
+      }
+    ]
+  }
+}
